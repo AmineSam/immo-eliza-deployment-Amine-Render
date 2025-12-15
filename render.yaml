@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: immo-eliza-api
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: PYTHONHASHSEED
+        value: "0"
+    autoDeploy: true
+    healthCheckPath: /health
